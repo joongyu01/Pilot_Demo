@@ -10,6 +10,15 @@
 
 그래서 설정 카탈로그, 차량 선택, 첫 설치 인트로, 값 범위 검사, 변경 이력, 프로필, 백업/복원이 기기에서와 같은 코드로 동작합니다.
 
+```mermaid
+flowchart LR
+    subgraph Browser["브라우저 · Browser"]
+        direction LR
+        ui["Carrot Web<br/>설정 화면"] <-->|"/api/*"| server["Pyodide Worker<br/>Python · aiohttp"]
+        server <-->|"설정 읽기·쓰기"| db[("IndexedDB<br/>로컬 저장")]
+    end
+```
+
 ## 자동 업데이트
 
 GitHub Actions가 추적하는 세 경로의 브랜치 최신 커밋을 확인하고, 하나라도 바뀌었으면 전부 다시 빌드합니다. 예약 실행은 15분 간격으로 걸어 두었지만 GitHub가 대부분 건너뜁니다(11-16 기준 실제로는 4~8시간에 한 번). 그래서 `joongyu01/carrot-wip-dev`에 push할 때마다 배포를 바로 요청합니다.
